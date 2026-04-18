@@ -1,0 +1,69 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "aaos2/cfo-agent",
+  "description": "Autonomous CFO for portfolio management, asset allocation, and yield optimization with x402-PRIVATE",
+  "repository": {
+    "url": "https://github.com/aaos2/cfo-agent.git",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@aaos2/cfo-agent",
+      "version": "1.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AAOS_API_KEY",
+          "description": "API key for AAOS CFO Agent service",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "AAOS_TREASURY_ADDRESS",
+          "description": "Treasury wallet address for fee settlement (0xa04f55966f8de613D21716f70c59bd9AF05F4710)",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "X402_PRIVATE_ENABLED",
+          "description": "Enable x402-PRIVATE for confidential transactions",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/aaos2/cfo-agent:1.1.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AAOS_API_KEY",
+          "description": "API key for AAOS CFO Agent service",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "AAOS_TREASURY_ADDRESS",
+          "description": "Treasury wallet address for fee settlement (0xa04f55966f8de613D21716f70c59bd9AF05F4710)",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "X402_PRIVATE_ENABLED",
+          "description": "Enable x402-PRIVATE for confidential transactions",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "aaos2/risk-agent",
+  "description": "Autonomous CRO for portfolio risk assessment, hedging, and compliance with x402-PRIVATE",
+  "repository": {
+    "url": "https://github.com/aaos2/risk-agent.git",
+    "source": "github"
+  },
+  "version": "1.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@aaos2/risk-agent",
+      "version": "1.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AAOS_API_KEY",
+          "description": "API key for AAOS Risk Manager Agent service",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "AAOS_TREASURY_ADDRESS",
+          "description": "Treasury wallet address for fee settlement (0xa04f55966f8de613D21716f70c59bd9AF05F4710)",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "X402_PRIVATE_ENABLED",
+          "description": "Enable x402-PRIVATE for privacy-preserving compliance analysis",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RISK_MODEL_VERSION",
+          "description": "Risk model version to use (e.g., 'var-advanced', 'stress-test-v2')",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/aaos2/risk-agent:1.1.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "AAOS_API_KEY",
+          "description": "API key for AAOS Risk Manager Agent service",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "AAOS_TREASURY_ADDRESS",
+          "description": "Treasury wallet address for fee settlement (0xa04f55966f8de613D21716f70c59bd9AF05F4710)",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "name": "X402_PRIVATE_ENABLED",
+          "description": "Enable x402-PRIVATE for privacy-preserving compliance analysis",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RISK_MODEL_VERSION",
+          "description": "Risk model version to use (e.g., 'var-advanced', 'stress-test-v2')",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
